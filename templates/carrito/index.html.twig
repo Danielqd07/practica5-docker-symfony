@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mi carrito{% endblock %}
+
+{% block body %}
+    <h1>Mi carrito de la compra</h1>
+
+    <ul>
+        {% for producto in carrito %}
+            <li>{{ producto }}</li>
+        {% endfor %}
+    </ul>
+
+    <p>Total de productos: {{ carrito|length }}</p>
+{% endblock %}
