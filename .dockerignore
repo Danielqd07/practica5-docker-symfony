@@ -1,0 +1,15 @@
+
+.git
+.idea
+.vscode
+vendor/
+node_modules/
+var/
+.env.local
+.env.*.local
+.env.local.php
+.env.docker
+public/uploads/
+public/assets/
+assets/vendor/
+tests/

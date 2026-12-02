@@ -9,3 +9,9 @@
 
 controllers:
     resource: routing.controllers
+inicio:
+    path: /
+    controller: Symfony\Bundle\FrameworkBundle\Controller\RedirectController
+    defaults:
+        route: carrito_ver
+        permanent: false

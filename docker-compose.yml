@@ -1,0 +1,47 @@
+
+services:
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    env_file:
+      - .env.docker
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  symfony-app:
+    build:
+      context: .
+      target: app
+    restart: unless-stopped
+    env_file:
+      - .env.docker
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - uploads:/app/public/uploads
+
+  proxy:
+    build:
+      context: .
+      target: proxy
+    restart: unless-stopped
+    depends_on:
+      - symfony-app
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - uploads:/app/public/uploads:ro
+      - certs:/etc/nginx/certs
+
+volumes:
+  db_data:
+  uploads:
+  certs:
